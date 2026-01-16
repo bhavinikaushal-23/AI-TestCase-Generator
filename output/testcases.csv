@@ -1,0 +1,11 @@
+test_case_id,title,priority,test_type
+TC001,Successful Login with Valid Credentials,High,Functional
+TC002,Login with Invalid Username,High,Negative
+TC003,Login with Invalid Password,High,Negative
+TC004,Login with Empty Username and Password,Medium,Negative
+TC005,Login with SQL Injection in Username,High,Negative
+TC006,Login with Special Characters in Password,Medium,Functional
+TC007,Login Attempt After Account Lockout,High,Negative
+TC008,Login with Very Long Username,Medium,Edge
+TC009,Login with Very Long Password,Medium,Edge
+TC010,Login with Browser Back Button After Successful Login,Low,Edge

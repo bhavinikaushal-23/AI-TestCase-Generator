@@ -1,0 +1,1 @@
+User can reset password using registered email

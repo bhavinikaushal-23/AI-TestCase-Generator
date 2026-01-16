@@ -1,0 +1,137 @@
+{
+  "feature": "User Login",
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "title": "Successful Login with Valid Credentials",
+      "preconditions": "User has a registered account with valid credentials.",
+      "steps": [
+        "Navigate to the login page.",
+        "Enter valid username in the username field.",
+        "Enter valid password in the password field.",
+        "Click on the Login button."
+      ],
+      "expected_result": "User is redirected to the homepage and sees a welcome message.",
+      "priority": "High",
+      "test_type": "Functional"
+    },
+    {
+      "test_case_id": "TC002",
+      "title": "Login with Invalid Username",
+      "preconditions": "User is on the login page.",
+      "steps": [
+        "Enter an invalid username in the username field.",
+        "Enter a valid password in the password field.",
+        "Click on the Login button."
+      ],
+      "expected_result": "An error message is displayed indicating invalid credentials.",
+      "priority": "High",
+      "test_type": "Negative"
+    },
+    {
+      "test_case_id": "TC003",
+      "title": "Login with Invalid Password",
+      "preconditions": "User is on the login page.",
+      "steps": [
+        "Enter a valid username in the username field.",
+        "Enter an invalid password in the password field.",
+        "Click on the Login button."
+      ],
+      "expected_result": "An error message is displayed indicating invalid credentials.",
+      "priority": "High",
+      "test_type": "Negative"
+    },
+    {
+      "test_case_id": "TC004",
+      "title": "Login with Empty Username and Password",
+      "preconditions": "User is on the login page.",
+      "steps": [
+        "Leave the username field empty.",
+        "Leave the password field empty.",
+        "Click on the Login button."
+      ],
+      "expected_result": "An error message is displayed indicating that both fields are required.",
+      "priority": "Medium",
+      "test_type": "Negative"
+    },
+    {
+      "test_case_id": "TC005",
+      "title": "Login with SQL Injection in Username",
+      "preconditions": "User is on the login page.",
+      "steps": [
+        "Enter ' OR '1'='1' in the username field.",
+        "Enter any password in the password field.",
+        "Click on the Login button."
+      ],
+      "expected_result": "An error message is displayed indicating invalid credentials.",
+      "priority": "High",
+      "test_type": "Negative"
+    },
+    {
+      "test_case_id": "TC006",
+      "title": "Login with Special Characters in Password",
+      "preconditions": "User has a registered account with special characters in the password.",
+      "steps": [
+        "Enter valid username in the username field.",
+        "Enter password with special characters in the password field.",
+        "Click on the Login button."
+      ],
+      "expected_result": "User is redirected to the homepage and sees a welcome message.",
+      "priority": "Medium",
+      "test_type": "Functional"
+    },
+    {
+      "test_case_id": "TC007",
+      "title": "Login Attempt After Multiple Failed Attempts",
+      "preconditions": "User has failed to log in 5 times consecutively.",
+      "steps": [
+        "Enter valid username in the username field.",
+        "Enter valid password in the password field.",
+        "Click on the Login button."
+      ],
+      "expected_result": "An error message is displayed indicating the account is temporarily locked.",
+      "priority": "High",
+      "test_type": "Negative"
+    },
+    {
+      "test_case_id": "TC008",
+      "title": "Login with Extremely Long Username and Password",
+      "preconditions": "User is on the login page.",
+      "steps": [
+        "Enter a username longer than 255 characters in the username field.",
+        "Enter a password longer than 255 characters in the password field.",
+        "Click on the Login button."
+      ],
+      "expected_result": "An error message is displayed indicating that the input exceeds the maximum length.",
+      "priority": "Medium",
+      "test_type": "Edge"
+    },
+    {
+      "test_case_id": "TC009",
+      "title": "Login with Valid Credentials and Check Remember Me",
+      "preconditions": "User has a registered account with valid credentials.",
+      "steps": [
+        "Navigate to the login page.",
+        "Enter valid username in the username field.",
+        "Enter valid password in the password field.",
+        "Check the Remember Me checkbox.",
+        "Click on the Login button."
+      ],
+      "expected_result": "User is redirected to the homepage and remains logged in on subsequent visits.",
+      "priority": "Medium",
+      "test_type": "Functional"
+    },
+    {
+      "test_case_id": "TC010",
+      "title": "Login with Browser Back Button After Successful Login",
+      "preconditions": "User has successfully logged in.",
+      "steps": [
+        "Log in with valid credentials.",
+        "Click the browser back button."
+      ],
+      "expected_result": "User is taken back to the login page but remains logged in.",
+      "priority": "Low",
+      "test_type": "Edge"
+    }
+  ]
+}

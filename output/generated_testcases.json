@@ -1,0 +1,103 @@
+{
+  "feature": "User can reset password using registered email",
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "title": "Valid password reset request",
+      "preconditions": "User is on the password reset page and has a registered email.",
+      "steps": [
+        "Enter a valid registered email address in the email input field.",
+        "Click on the 'Reset Password' button."
+      ],
+      "expected_result": "A confirmation message is displayed, and an email with password reset instructions is sent to the registered email.",
+      "priority": "High",
+      "test_type": "Functional"
+    },
+    {
+      "test_case_id": "TC002",
+      "title": "Invalid email format",
+      "preconditions": "User is on the password reset page.",
+      "steps": [
+        "Enter an invalid email address format (e.g., 'user@domain') in the email input field.",
+        "Click on the 'Reset Password' button."
+      ],
+      "expected_result": "An error message is displayed indicating that the email format is invalid.",
+      "priority": "Medium",
+      "test_type": "Negative"
+    },
+    {
+      "test_case_id": "TC003",
+      "title": "Email not registered",
+      "preconditions": "User is on the password reset page.",
+      "steps": [
+        "Enter an email address that is not registered in the system.",
+        "Click on the 'Reset Password' button."
+      ],
+      "expected_result": "An error message is displayed indicating that the email address is not associated with any account.",
+      "priority": "High",
+      "test_type": "Negative"
+    },
+    {
+      "test_case_id": "TC004",
+      "title": "Empty email field",
+      "preconditions": "User is on the password reset page.",
+      "steps": [
+        "Leave the email input field empty.",
+        "Click on the 'Reset Password' button."
+      ],
+      "expected_result": "An error message is displayed indicating that the email field cannot be empty.",
+      "priority": "High",
+      "test_type": "Negative"
+    },
+    {
+      "test_case_id": "TC005",
+      "title": "Multiple password reset requests",
+      "preconditions": "User has a registered email and is on the password reset page.",
+      "steps": [
+        "Enter a valid registered email address in the email input field.",
+        "Click on the 'Reset Password' button.",
+        "Click on the 'Reset Password' button again with the same email address."
+      ],
+      "expected_result": "A message is displayed indicating that a password reset email has already been sent.",
+      "priority": "Medium",
+      "test_type": "Negative"
+    },
+    {
+      "test_case_id": "TC006",
+      "title": "Email with special characters",
+      "preconditions": "User is on the password reset page.",
+      "steps": [
+        "Enter an email address with special characters (e.g., 'user+test@domain.com') in the email input field.",
+        "Click on the 'Reset Password' button."
+      ],
+      "expected_result": "A confirmation message is displayed, and an email with password reset instructions is sent to the registered email.",
+      "priority": "Medium",
+      "test_type": "Functional"
+    },
+    {
+      "test_case_id": "TC007",
+      "title": "Password reset link expiration",
+      "preconditions": "User has requested a password reset and received the email.",
+      "steps": [
+        "Wait for the password reset link in the email to expire.",
+        "Click on the expired password reset link."
+      ],
+      "expected_result": "An error message is displayed indicating that the password reset link has expired.",
+      "priority": "High",
+      "test_type": "Edge"
+    },
+    {
+      "test_case_id": "TC008",
+      "title": "Simultaneous password reset requests",
+      "preconditions": "User has a registered email.",
+      "steps": [
+        "Open two browser tabs.",
+        "In both tabs, enter the same valid registered email address in the email input field.",
+        "Click on the 'Reset Password' button in both tabs."
+      ],
+      "expected_result": "Both tabs display a confirmation message, and two password reset emails are sent to the registered email.",
+      "priority": "Low",
+      "test_type": "Edge"
+    }
+  ]
+}

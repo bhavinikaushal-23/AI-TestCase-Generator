@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# IDE files
+.idea/
+.project
+.pydevproject
+
+# OS files
+.DS_Store
+
+# Temporary Office files
+~$*.docx
+
+
