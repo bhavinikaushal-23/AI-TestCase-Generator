@@ -1,5 +1,5 @@
-\# AI Test Case Generator (Learning Project)
-
+# AI-TestCase-Generator
+(Learning Project)
 
 
 \## Why I built this
@@ -128,7 +128,3 @@ The focus is on \*\*practical QA productivity\*\*, not advanced AI concepts.
 
 I plan to keep improving this as I continue learning.
 
-
-
-# AI-TestCase-Generator
-# AI-TestCase-Generator
